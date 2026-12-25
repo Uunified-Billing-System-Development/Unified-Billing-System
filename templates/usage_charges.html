@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-page="usage_charges.html" data-css="style-css usage_charges-style-css ubs-sidebar-css">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>UBS | Usage Charge Calculator</title>
+    
+    
+    
+    <link rel="stylesheet" href="/static/style.css">
+    <meta name="csrf-token" content="{{ csrf }}">
+    <script src="/static/app.js" defer></script>
+</head>
+<body>
+
+    <header>
+        
+        <h1>UNIFIED BILLING SYSTEM</h1>
+        <p>Administration Portal</p>
+    </header>
+
+    <nav>
+        <a href="/dashboard.html">Dashboard</a>
+        <a href="/sprint2.html">Customer Management</a>
+        <a href="/usage_charges.html">Usage Charges</a>
+        <a href="/logout.html">Logout</a>
+    </nav>
+
+    <main class="cm charge">
+        <h2>Usage Charge Calculator</h2>
+        <p class="muted">Try the sample values or enter your own.</p>
+
+        <section class="panel">
+            <form data-ubs-submit="usage-calculate"
+                  data-ubs-input="clear-result"
+                  novalidate>
+
+                <label for="customer">Customer ID</label>
+
+             <input
+    type="text"
+    id="customer"
+    maxlength="19"
+    placeholder="CUST001"
+    data-ubs-input="check-customer"
+    data-ubs-focus="focus-customer"
+>
+
+<p id="customerMessage"></p>
+
+                <div class="numbers">
+                    <div>
+                        <label for="quantity">Usage Quantity</label>
+                        <input
+                            type="number"
+                            id="quantity"
+                            step="any"
+                            value="100"
+                            required
+                        >
+                    </div>
+
+                    <div>
+                        <label for="rate">Rate per unit (₹)</label>
+                        <input
+                            type="number"
+                            id="rate"
+                            step="any"
+                            value="5"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <button type="submit">
+                    Calculate Charges
+                </button>
+
+            </form>
+
+            <div id="result" role="status" aria-live="polite">
+                Click Calculate Charges to see the total.
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        Unified Billing System | Administration Portal
+    </footer>
+
+<script type="application/json" id="ubs-data">{{ ubs_data | tojson }}</script>
+</body>
+</html>

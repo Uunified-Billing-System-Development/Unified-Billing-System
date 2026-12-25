@@ -1,44 +1,45 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-page="assign_role.html" data-css="style-css ubs-sidebar-css">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>UBS | Roles and Permissions</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js"></script>
+    
+    
+    <link rel="stylesheet" href="/static/style.css">
+    <meta name="csrf-token" content="{{ csrf }}">
+    <script src="/static/app.js" defer></script>
 </head>
 <body>
 
     <header>
-        <img src="logo.png" class="logo" alt="UBS Logo">
+        
         <h1>UNIFIED BILLING SYSTEM</h1>
     </header>
 
     <nav>
-        <a href="dashboard.html">Dashboard</a>
-        <a href="create_user.html">Create User</a>
-        <a href="assign_role.html">Assign Roles</a>
-        <a href="logout.html">Logout</a>
+        <a href="/dashboard.html">Dashboard</a>
+        <a href="/create_user.html">Create User</a>
+        <a href="/assign_role.html">Assign Roles</a>
+        <a href="/logout.html">Logout</a>
     </nav>
 
     <div class="container">
 
-        <h2>Assign Roles and Permissions</h2>
+        <h2>Assign Roles and Permissions</h2>{% if error %}<p role="alert">{{ error }}</p>{% endif %}
 
-        <form action="role_success.html" method="get">
+        <form id="assignRoleForm" action="/assign_role.html" method="post">
 
             <label for="user">Select User:</label>
 
-            <select id="user" required>
+            <select id="user" name="user" required>
                 <option value="">Select User</option>
-                <option value="UBS001">UBS001 - Ravi</option>
-                <option value="UBS002">UBS002 - Priya</option>
-                <option value="UBS003">UBS003 - Kiran</option>
+                {% for u in users %}<option value="{{ u.user_id }}" data-role="{{ u.role }}" data-permissions='{{ u.permissions | tojson }}'>{{ u.user_id }} - {{ u.full_name }}</option>{% endfor %}
             </select>
 
             <label for="role">Select Role:</label>
 
-            <select id="role" required>
+            <select id="role" name="role" required>
                 <option value="">Select Role</option>
                 <option value="admin">Administrator</option>
                 <option value="manager">Manager</option>
@@ -104,7 +105,7 @@
                 Save Role and Permissions
             </button>
 
-            <a href="dashboard.html" class="btn secondary">
+            <a href="/dashboard.html" class="btn secondary">
                 Cancel
             </a>
 
@@ -112,9 +113,45 @@
 
     </div>
 
+    <section class="role-records" id="savedRoles">
+        <h2>Saved Roles and Permissions</h2>
+        <p>View the current role and saved permissions for each user. Select Edit to update an assignment.</p>
+        <div class="role-table-wrap">
+            <table>
+                <thead>
+                    <tr><th>User ID</th><th>Full Name</th><th>Role</th><th>Saved Permissions</th><th>Action</th></tr>
+                </thead>
+                <tbody>
+                    {% for u in assigned_users %}
+                    <tr>
+                        <td>{{ u.user_id }}</td>
+                        <td>{{ u.full_name }}</td>
+                        <td>{{ role_labels.get(u.role, u.role) }}</td>
+                        <td>
+                            <div class="role-permission-list">
+                                {% for permission in u.permissions %}
+                                <span>{{ permission_labels.get(permission, permission) }}</span>
+                                {% else %}<span>No permissions selected</span>{% endfor %}
+                            </div>
+                            {% if u.role == "admin" %}<small class="role-note">Administrator has all access.</small>{% endif %}
+                        </td>
+                        <td>{% if u.user_id != "ADMIN" %}
+                            <button type="button" class="role-edit" data-role-user="{{ u.user_id }}">Edit</button>
+                            {% else %}<span class="role-note">Initial administrator</span>{% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="5">No users created yet.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
     <footer>
         Unified Billing System | Administration Portal
     </footer>
 
+<script type="application/json" id="ubs-data">{{ ubs_data | tojson }}</script>
 </body>
 </html>

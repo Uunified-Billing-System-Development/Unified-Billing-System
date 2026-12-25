@@ -1,16 +1,19 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-page="logout_success.html" data-css="style-css">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>UBS | Logout Successful</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js"></script>
+    
+    
+    <link rel="stylesheet" href="/static/style.css">
+    <meta name="csrf-token" content="{{ csrf }}">
+    <script src="/static/app.js" defer></script>
 </head>
 <body>
 
     <header>
-        <img src="logo.png" class="logo" alt="UBS Logo">
+        
         <h1>UNIFIED BILLING SYSTEM</h1>
     </header>
 
@@ -24,7 +27,7 @@
 
         <p>Thank you for using Unified Billing System.</p>
 
-        <a href="index.html" class="btn">
+        <a href="/index.html" class="btn">
             Login Again
         </a>
 
@@ -34,5 +37,6 @@
         Unified Billing System | Administration Portal
     </footer>
 
+<script type="application/json" id="ubs-data">{{ ubs_data | tojson }}</script>
 </body>
 </html>
