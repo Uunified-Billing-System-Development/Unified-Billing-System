@@ -130,7 +130,7 @@ def secret_value(name, default=""):
 app = Flask(__name__)
 if DIRECT_LOCAL:
     app.secret_key=LOCAL_SETTINGS["secret_key"]
-    hosts=["localhost","127.0.0.1","192.168.1.53"]
+    hosts=[]
     DB_CONFIG=dict(host="127.0.0.1",port=LOCAL_SETTINGS["port"],user=LOCAL_SETTINGS["user"],
                    password=LOCAL_SETTINGS["password"],database="ubs_dev",charset="utf8mb4",connection_timeout=5)
 else:
